@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Джамиля Шакирова — Эксперт по масштабированию бизнеса и ИИ</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #06060c;
+    --purple: #8b5cf6;
+    --purple-light: #a78bfa;
+    --purple-dark: #6d28d9;
+    --emerald: #10b981;
+    --emerald-dark: #059669;
+    --white: #ffffff;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-400: #9ca3af;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    --card-bg: #0d0d18;
+    --card-border: rgba(139, 92, 246, 0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ========== PARTICLES CANVAS ========== */
+  #particles-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* ========== NAVBAR ========== */
+  .navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .navbar.scrolled {
+    background: rgba(6, 6, 12, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 1px 0 rgba(139, 92, 246, 0.2);
+  }
+
+  .nav-logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--purple), var(--emerald));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+    color: var(--white) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 8px;
+    font-weight: 600 !important;
+    transition: opacity 0.2s, transform 0.2s !important;
+  }
+
+  .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 999;
+    background: rgba(6, 6, 12, 0.98);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .mobile-menu.open { display: flex; }
+
+  .mobile-menu a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+
+  .mobile-menu a:hover { color: var(--purple-light); }
+
+  /* ========== SCROLL REVEAL ========== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* ========== GRADIENT TEXT ========== */
+  .gradient-text {
+    background: linear-gradient(135deg, var(--purple-light), var(--emerald), var(--purple-light));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 4s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ========== SECTION BASE ========== */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-pad {
+    padding: 6rem 0;
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    color: var(--purple-light);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.6);
+    max-width: 560px;
+  }
+
+  /* ========== BUTTONS ========== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.75rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+    color: var(--white);
+    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.5);
+    animation: pulseShadow 2.5s ease-in-out infinite;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(139, 92, 246, 0.45);
+    animation: none;
+  }
+
+  @keyframes pulseShadow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.4); }
+    50% { box-shadow: 0 0 0 12px rgba(139, 92, 246, 0); }
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.25);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--purple-light);
+    background: rgba(139, 92, 246, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .btn-emerald {
+    background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+    color: var(--white);
+  }
+
+  .btn-emerald:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(16, 185, 129, 0.4);
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-orbs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.25;
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+
+  .orb-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, var(--purple), transparent);
+    top: -100px; right: -100px;
+    animation-delay: 0s;
+  }
+
+  .orb-2 {
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, var(--emerald), transparent);
+    bottom: 0; left: -50px;
+    animation-delay: 3s;
+  }
+
+  .orb-3 {
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, var(--purple-light), transparent);
+    top: 40%; left: 40%;
+    animation-delay: 5s;
+    opacity: 0.15;
+  }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(20px, -20px) scale(1.05); }
+    66% { transform: translate(-10px, 15px) scale(0.95); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 820px;
+  }
+
+  .hero-name {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: rgba(255,255,255,0.65);
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.01em;
+  }
+
+  .hero-headline {
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+    max-width: 700px;
+  }
+
+  .hero-bullets {
+    list-style: none;
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .hero-bullets li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .hero-bullets .bullet-icon {
+    width: 22px; height: 22px;
+    flex-shrink: 0;
+    color: var(--emerald);
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  /* ========== STATS ========== */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(139, 92, 246, 0.4);
+  }
+
+  .stat-number {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.55);
+    font-weight: 500;
+  }
+
+  /* ========== UTP ========== */
+  .utp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .utp-checks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .utp-checks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    font-size: 1.05rem;
+    font-weight: 500;
+  }
+
+  .check-icon {
+    width: 24px; height: 24px;
+    flex-shrink: 0;
+    color: var(--emerald);
+    margin-top: 2px;
+  }
+
+  .utp-note {
+    margin-top: 2rem;
+    padding: 1rem 1.5rem;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    border-radius: 10px;
+    color: var(--emerald);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .utp-visual {
+    position: relative;
+  }
+
+  .utp-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .utp-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px; right: -1px; bottom: -1px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(139,92,246,0.3), rgba(16,185,129,0.15), transparent);
+    z-index: -1;
+  }
+
+  .utp-big-number {
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.04em;
+  }
+
+  /* ========== FOR WHO ========== */
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .audience-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .audience-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(139, 92, 246, 0.4);
+  }
+
+  .audience-icon {
+    width: 52px; height: 52px;
+    background: rgba(139, 92, 246, 0.12);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+    color: var(--purple-light);
+  }
+
+  .audience-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .audience-card p {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .wants-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .want-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    background: rgba(16, 185, 129, 0.06);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--emerald);
+  }
+
+  /* ========== PAIN ========== */
+  .pain-section {
+    background: linear-gradient(180deg, transparent, rgba(139,92,246,0.04), transparent);
+  }
+
+  .pain-card {
+    background: #090914;
+    border: 1px solid rgba(239, 68, 68, 0.15);
+    border-radius: 20px;
+    padding: 3rem;
+  }
+
+  .pain-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .pain-list li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .pain-icon {
+    width: 22px; height: 22px;
+    flex-shrink: 0;
+    color: #ef4444;
+  }
+
+  .pain-ending {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--white);
+    padding: 1.5rem;
+    background: rgba(239, 68, 68, 0.06);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  /* ========== PROGRAM ========== */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin: 3rem 0;
+  }
+
+  .pillar-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .pillar-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(139, 92, 246, 0.4);
+  }
+
+  .pillar-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--purple), var(--emerald));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .pillar-card:hover::after { opacity: 1; }
+
+  .pillar-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(16,185,129,0.08));
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+    color: var(--purple-light);
+  }
+
+  .pillar-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .pillar-card p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .program-quote {
+    text-align: center;
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    font-weight: 800;
+    padding: 2rem;
+    background: rgba(139, 92, 246, 0.06);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  /* ========== BENEFITS ========== */
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 2.5rem 0;
+  }
+
+  .benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    transition: border-color 0.3s;
+  }
+
+  .benefit-item:hover { border-color: rgba(139, 92, 246, 0.35); }
+
+  .benefit-icon {
+    width: 36px; height: 36px;
+    background: rgba(16, 185, 129, 0.12);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--emerald);
+  }
+
+  .benefit-item h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .benefit-item p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .benefits-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .benefit-stat {
+    padding: 1.5rem 2rem;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .benefit-stat-purple {
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    color: var(--purple-light);
+  }
+
+  .benefit-stat-emerald {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    color: var(--emerald);
+  }
+
+  .benefit-stat span {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-bottom: 0.25rem;
+  }
+
+  /* ========== CASES ========== */
+  .partners-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 3rem;
+  }
+
+  .partner-pill {
+    padding: 0.4rem 1rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.7);
+    transition: all 0.2s;
+  }
+
+  .partner-pill:hover {
+    background: rgba(139, 92, 246, 0.1);
+    border-color: rgba(139, 92, 246, 0.3);
+    color: var(--white);
+  }
+
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .case-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .case-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(139, 92, 246, 0.35);
+  }
+
+  .case-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--purple), var(--emerald));
+  }
+
+  .case-result {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .case-desc {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 1rem;
+  }
+
+  .case-tag {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--purple-light);
+  }
+
+  /* ========== OFFER ========== */
+  .offer-box {
+    position: relative;
+    padding: 3px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, var(--purple), var(--emerald), var(--purple));
+    background-size: 200% 200%;
+    animation: gradientShift 4s ease infinite;
+  }
+
+  .offer-inner {
+    background: #0a0a17;
+    border-radius: 20px;
+    padding: 3.5rem;
+    text-align: center;
+  }
+
+  .offer-inner h2 {
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    font-weight: 800;
+    margin-bottom: 2.5rem;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .bonuses-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .bonus-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 1.2rem;
+    background: rgba(139, 92, 246, 0.08);
+    border: 1px solid rgba(139, 92, 246, 0.22);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--purple-light);
+  }
+
+  .urgency-note {
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .urgency-dot {
+    width: 8px; height: 8px;
+    background: var(--emerald);
+    border-radius: 50%;
+    animation: pulse-dot 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.6; }
+  }
+
+  /* ========== WHY WAIT ========== */
+  .why-wait {
+    background: linear-gradient(135deg, rgba(139,92,246,0.06), rgba(6,6,12,0) 60%);
+  }
+
+  .wait-items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 2.5rem 0;
+  }
+
+  .wait-item {
+    background: rgba(239,68,68,0.05);
+    border: 1px solid rgba(239,68,68,0.15);
+    border-radius: 14px;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .wait-item .wait-icon {
+    width: 48px; height: 48px;
+    background: rgba(239,68,68,0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    color: #ef4444;
+  }
+
+  .wait-item h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .wait-item p { font-size: 0.875rem; color: rgba(255,255,255,0.5); }
+
+  .why-bold {
+    text-align: center;
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    font-weight: 800;
+    padding: 2rem;
+    background: rgba(239, 68, 68, 0.05);
+    border: 1px solid rgba(239, 68, 68, 0.15);
+    border-radius: 14px;
+  }
+
+  /* ========== ABOUT ========== */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-credentials {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .credential-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.9rem 1.25rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: border-color 0.3s;
+  }
+
+  .credential-item:hover { border-color: rgba(139, 92, 246, 0.35); }
+
+  .cred-icon {
+    width: 32px; height: 32px;
+    background: rgba(139, 92, 246, 0.12);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--purple-light);
+  }
+
+  .about-text h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .about-text p {
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  .role-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .role-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .role-dot {
+    width: 6px; height: 6px;
+    background: var(--purple);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+
+  /* ========== FAQ ========== */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .faq-item {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .faq-item.open { border-color: rgba(139, 92, 246, 0.35); }
+
+  .faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 1.75rem;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    user-select: none;
+    gap: 1rem;
+  }
+
+  .faq-question:hover { color: var(--purple-light); }
+
+  .faq-chevron {
+    width: 20px; height: 20px;
+    flex-shrink: 0;
+    color: var(--purple-light);
+    transition: transform 0.3s;
+  }
+
+  .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+    padding: 0 1.75rem;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .faq-item.open .faq-answer {
+    max-height: 300px;
+    padding: 0 1.75rem 1.4rem;
+  }
+
+  /* ========== FINAL CTA ========== */
+  .final-cta {
+    text-align: center;
+    background: radial-gradient(ellipse at center, rgba(139,92,246,0.12) 0%, transparent 70%);
+  }
+
+  .final-cta h2 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: 2.5rem;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+    letter-spacing: -0.02em;
+  }
+
+  .tg-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-top: 1.5rem;
+    transition: color 0.2s;
+  }
+
+  .tg-link:hover { color: var(--white); }
+
+  /* ========== FOOTER ========== */
+  .footer {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 3rem 0 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .footer-brand h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+  }
+
+  .footer-brand p {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .footer-nav {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .footer-nav a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: color 0.2s;
+  }
+
+  .footer-nav a:hover { color: var(--white); }
+
+  .footer-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-contact-item:hover { color: var(--white); }
+
+  .footer-contact-item svg {
+    width: 16px; height: 16px;
+    flex-shrink: 0;
+    color: var(--purple-light);
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 1.5rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ========== DIVIDER ========== */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(139,92,246,0.2), transparent);
+    margin: 0 2rem;
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 1024px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+    .utp-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+
+    .hero-ctas { flex-direction: column; }
+    .hero-ctas .btn { width: 100%; justify-content: center; }
+
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .audience-grid { grid-template-columns: 1fr; }
+    .wants-row { grid-template-columns: 1fr; }
+    .cases-grid { grid-template-columns: 1fr; }
+    .pillars-grid { grid-template-columns: 1fr 1fr; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .benefits-stats { grid-template-columns: 1fr; }
+    .wait-items { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-nav { flex-direction: row; flex-wrap: wrap; gap: 1rem; }
+
+    .offer-inner { padding: 2rem 1.5rem; }
+    .pain-card { padding: 2rem 1.5rem; }
+    .section-pad { padding: 4rem 0; }
+  }
+
+  @media (max-width: 480px) {
+    .stats-grid { grid-template-columns: 1fr; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .container { padding: 0 1.25rem; }
+    .bonuses-row { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- ======== NAVBAR ======== -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-logo">ДШ</a>
+  <ul class="nav-links">
+    <li><a href="#about">О себе</a></li>
+    <li><a href="#program">Программа</a></li>
+    <li><a href="#cases">Кейсы</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+    <li><a href="https://t.me/shakirova_jamilya" class="nav-cta" target="_blank" rel="noopener">Записаться</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Меню">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" class="mobile-link">О себе</a>
+  <a href="#program" class="mobile-link">Программа</a>
+  <a href="#cases" class="mobile-link">Кейсы</a>
+  <a href="#faq" class="mobile-link">FAQ</a>
+  <a href="#contacts" class="mobile-link">Контакты</a>
+  <a href="https://t.me/shakirova_jamilya" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:1rem;">Записаться</a>
+</div>
+
+<!-- ======== HERO ======== -->
+<section class="hero">
+  <div class="hero-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="section-tag reveal">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Эксперт по бизнесу и ИИ
+      </div>
+      <h1 class="hero-name gradient-text reveal reveal-delay-1">Джамиля Шакирова</h1>
+      <p class="hero-subtitle reveal reveal-delay-2">Эксперт по масштабированию бизнеса и внедрению ИИ</p>
+      <h2 class="hero-headline reveal reveal-delay-3">
+        Внедрите ИИ в бизнес и выстройте систему продаж за 30 дней — без хаоса и перегрузки
+      </h2>
+      <ul class="hero-bullets">
+        <li class="reveal reveal-delay-4">
+          <svg class="bullet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Автор программы «Нейропродюсирование»
+        </li>
+        <li class="reveal reveal-delay-5">
+          <svg class="bullet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          17 лет в EdTech и управлении бизнесом
+        </li>
+      </ul>
+      <div class="hero-ctas reveal reveal-delay-5">
+        <a href="https://t.me/shakirova_jamilya" target="_blank" rel="noopener" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          Получить стратегию роста
+        </a>
+        <a href="#program" class="btn btn-secondary">
+          Узнать подробнее
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ======== STATS ======== -->
+<section class="section-pad">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <div class="stat-number gradient-text" data-target="17" data-suffix="+">0</div>
+        <div class="stat-label">лет в образовании</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-1">
+        <div class="stat-number gradient-text" data-target="50" data-suffix="+">0</div>
+        <div class="stat-label">программ создано</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-2">
+        <div class="stat-number gradient-text" data-target="20000" data-suffix="+">0</div>
+        <div class="stat-label">часов выступлений</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-3">
+        <div class="stat-number gradient-text" data-target="100" data-suffix="+">0</div>
+        <div class="stat-label">мероприятий и форумов</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ======== UTP ======== -->
+<section class="section-pad">
+  <div class="container">
+    <div class="utp-grid">
+      <div>
+        <div class="section-tag reveal">Почему это работает</div>
+        <h2 class="section-title reveal reveal-delay-1">Вы не просто получите знания</h2>
+        <ul class="utp-checks">
+          <li class="reveal reveal-delay-2">
+            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong>Упакованный продукт</strong> — готовый к продаже оффер</span>
+          </li>
+          <li class="reveal reveal-delay-3">
+            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong>Системный маркетинг и продажи</strong> — воронка, которая работает без вас</span>
+          </li>
+          <li class="reveal reveal-delay-4">
+            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong>Интеграция ИИ в процессы</strong> — экономия до 50% рабочего времени</span>
+          </li>
+          <li class="reveal reveal-delay-5">
+            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong>Обученная команда</strong> — люди, которые выполняют задачи без вашего контроля</span>
+          </li>
+        </ul>
+        <div class="utp-note reveal">
+          Уже через 30 дней у вас будет понятная модель роста
+        </div>
+      </div>
+      <div class="utp-visual reveal reveal-delay-2">
+        <div class="utp-card">
+          <div class="utp-big-number gradient-text">30</div>
+          <div style="font-size:1.4rem;font-weight:700;margin-bottom:1rem;">дней до системы</div>
+          <p style="color:rgba(255,255,255,0.55);font-size:0.95rem;line-height:1.7;">От хаоса к структуре. От идеи к работающей системе. От перегрузки к масштабу.</p>
+          <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:0.6rem;">
+            <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.85rem;">
+              <div style="width:8px;height:8px;background:var(--emerald);border-radius:50%;flex-shrink:0;"></div>
+              <span style="color:rgba(255,255,255,0.6);">Неделя 1–2: Анализ и упаковка</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.85rem;">
+              <div style="width:8px;height:8px;background:var(--purple);border-radius:50%;flex-shrink:0;"></div>
+              <span style="color:rgba(255,255,255,0.6);">Неделя 3: Маркетинг и ИИ</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.85rem;">
+              <div style="width:8px;height:8px;background:var(--purple-light);border-radius:50%;flex-shrink:0;"></div>
+              <span style="color:rgba(255,255,255,0.6);">Неделя 4: Масштаб и команда</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ======== FOR WHO ======== -->
+<section class="section-pad">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <div class="section-tag reveal" style="margin:0 auto 1rem;">Целевая аудитория</div>
+      <h2 class="section-title reveal reveal-delay-1">Этот продукт — для вас</h2>
+    </div>
+    <div class="audience-grid">
+      <div class="audience-card reveal">
+        <div class="audience-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3>Эксперт / продюсер / предприниматель</h3>
+        <p>У вас есть экспертиза, но нет системы монетизации</p>
+      </div>
+      <div class="audience-card reveal reveal-delay-1">
+        <div class="audience-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>Владелец онлайн-школы или сервиса</h3>
+        <p>Бизнес есть, но рост остановился или идёт хаотично</p>
+      </div>
+      <div class="audience-card reveal reveal-delay-2">
+        <div class="audience-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><path d="M6 18v-3a6 6 0 0 1 12 0v3"/><path d="M2 18h20"/></svg>
+        </div>
+        <h3>Руководитель команды</h3>
+        <p>Вы хотите выйти из операционки и управлять стратегически</p>
+      </div>
+    </div>
+    <div class="wants-row">
+      <div class="want-item reveal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Увеличить продажи
+      </div>
+      <div class="want-item reveal reveal-delay-1">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Выйти из операционки
+      </div>
+      <div class="want-item reveal reveal-delay-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Внедрить ИИ в бизнес
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ======== PAIN ======== -->
+<section class="section-pad pain-section">
+  <div class="container">
+    <div class="pain-card reveal">
+      <div class="section-tag" style="background:rgba(239,68,68,0.08);border-color:rgba(239,68,68,0.25);color:#f87171;">Узнаёте себя?</div>
+      <h2 class="section-title" style="margin-top:1rem;">Знакомые ситуации?</h2>
+      <ul class="pain-list">
+        <li>
+          <svg class="pain-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Нет системных продаж — каждый месяц как первый
+        </li>
+        <li>
+          <svg class="pain-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Продукт есть, но не продаётся так, как должен
+        </li>
+        <li>
+          <svg class="pain-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Команда неэффективна — всё замыкается на вас
+        </li>
+        <li>
+          <svg class="pain-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Маркетинг не даёт результата — деньги уходят в пустоту
+        </li>
+        <li>
+          <svg class="pain-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Вы всё делаете сами — 24/7 в операционке без выходных
+        </li>
+      </ul>
+      <div class="pain-ending">
+        И главное — вы теряете деньги и время каждый месяц
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ======== PROGRAM ======== -->
+<section class="section-pad" id="program">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:0;">
+      <div class="section-tag reveal" style="margin:0 auto 1rem;">Флагманский продукт</div>
+      <h2 class="section-title reveal reveal-delay-1" style="max-width:680px;margin:0 auto 1rem;">
+        Программа <span class="gradient-text">«Нейропродюсирование»</span>
+      </h2>
+      <p class="section-subtitle reveal reveal-delay-2" style="margin:0 auto 0;">
+        Система, которая объединяет:
+      </p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card reveal">
+        <div class="pillar-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <h3>Продюсирование</h3>
+        <p>Упаковка, позиционирование и запуск продукта на рынок</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-1">
+        <div class="pillar-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <h3>Маркетинг</h3>
+        <p>Системная воронка привлечения и удержания клиентов</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-2">
+        <div class="pillar-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M12 2v2M12 20v2M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M2 12h2M20 12h2"/></svg>
+        </div>
+        <h3>Управление</h3>
+        <p>Делегирование, команда, выход из операционки</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-3">
+        <div class="pillar-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9z"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <h3>Искусственный интеллект</h3>
+        <p>Инструменты ИИ для автоматизации и роста бизнеса</p>
+      </div>
+    </div>
+    <div class="program-quote reveal">
+      <span class="gradient-text">«Вы не просто учитесь — вы внедряете»</span>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ======== BENEFITS ======== -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-tag reveal">Результаты программы</div>
+    <h2 class="section-title reveal reveal-delay-1">Что вы получите</h2>
+    <div class="benefits-grid">
+      <div class="benefit-item reveal">
+        <div class="benefit-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div>
+          <h4>Чёткую продуктовую линейку</h4>
+          <p>Продукты, которые логично дополняют друг друга и увеличивают LTV клиента</p>
+        </div>
+      </div>
+      <div class="benefit-item reveal reveal-delay-1">
+        <div class="benefit-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div>
+          <h4>Упаковку оффера, который продаёт</h4>
+          <p>Позиционирование, которое выделяет вас среди конкурентов и притягивает клиентов</p>
+        </div>
+      </div>
+      <div class="benefit-item reveal reveal-delay-2">
+        <div class="benefit-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div>
+          <h4>Автоматизацию через ИИ</h4>
+          <p>Рутинные задачи делегированы инструментам, вы работаете над стратегией</p>
+        </div>
+      </div>
+      <div class="benefit-item reveal reveal-delay-3">
+        <div class="benefit-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div>
+          <h4>Стратегию роста на 6–12 месяцев</h4>
+          <p>Пошаговый план с конкретными метриками и точками контроля</p>
+        </div>
+      </div>
+      <div class="benefit-item reveal reveal-delay-4" style="grid-column:span 2;">
+        <div class="benefit-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div>
+          <h4>Обученную команду</h4>
+          <p>Сотрудники понимают процессы, умеют работать с ИИ-инструментами и выполняют задачи самостоятельно без постоянного контроля с вашей стороны</p>
+        </div>
+      </div>
+    </div>
+    <div class="benefits-stats">
+      <div class="benefit-stat benefit-stat-purple reveal">
+        <span>до 50%</span>
+        экономия времени на операционке
+      </div>
+      <div class="benefit-stat benefit-stat-emerald reveal reveal-delay-1">
+        <span>x2–3</span>
+        рост конверсии и продаж
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ======== CASES ======== -->
+<section class="section-pad" id="cases">
+  <div class="container">
+    <div class="section-tag reveal">Социальное доказательство</div>
+    <h2 class="section-title reveal reveal-delay-1">Клиенты и партнёры</h2>
+    <div class="partners-row">
+      <span class="partner-pill">РАНХиГС</span>
+      <span class="partner-pill">ВШЭ</span>
+      <span class="partner-pill">Финансовый университет</span>
+      <span class="partner-pill">Синергия</span>
+      <span class="partner-pill">Росмолодёжь</span>
+      <span class="partner-pill">Банк Уралсиб</span>
+      <span class="partner-pill">АСИ</span>
+      <span class="partner-pill">МБМ</span>
+      <span class="partner-pill">ТПП РФ</span>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card reveal">
+        <div class="case-result gradient-text">0 → 20 млн ₽</div>
+        <div class="case-desc">Рост бизнеса с нуля до 20 миллионов рублей оборота. Построена система продаж, упакован продукт, сформирована команда.</div>
+        <span class="case-tag">РАНХиГС</span>
+      </div>
+      <div class="case-card reveal reveal-delay-1">
+        <div class="case-result gradient-text">x5 клиентов</div>
+        <div class="case-desc">Масштабирование клиентской базы в 5 раз за счёт системного маркетинга и внедрения ИИ-инструментов в продажи.</div>
+        <span class="case-tag">Онлайн-школа</span>
+      </div>
+      <div class="case-card reveal reveal-delay-2">
+        <div class="case-result gradient-text">117 событий</div>
+        <div class="case-desc">117 мероприятий в 37 регионах за 4 месяца. Координация федеральной образовательной программы.</div>
+        <span class="case-tag">Росмолодёжь</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ======== OFFER ======== -->
+<section class="section-pad">
+  <div class="container">
+    <div class="offer-box reveal">
+      <div class="offer-inner">
+        <div class="section-tag" style="margin:0 auto 1.5rem;">Специальное предложение</div>
+        <h2>Внедрите систему продаж и ИИ в бизнес за 30 дней с поддержкой эксперта</h2>
+        <div class="bonuses-row">
+          <div class="bonus-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Диагностика бизнеса
+          </div>
+          <div class="bonus-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Готовые AI-инструменты
+          </div>
+          <div class="bonus-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Шаблоны стратегий
+          </div>
+        </div>
+        <div class="urgency-note">
+          <div class="urgency-dot"></div>
+          Ограничено: работа в малых группах для максимального результата
+        </div>
+        <a href="https://t.me/shakirova_jamilya" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:1.05rem;padding:1rem 2.5rem;">
+          Записаться сейчас
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ======== WHY WAIT ======== -->
+<section class="section-pad why-wait">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:0;">
+      <div class="section-tag reveal" style="margin:0 auto 1rem;background:rgba(239,68,68,0.08);border-color:rgba(239,68,68,0.25);color:#f87171;">Стоимость промедления</div>
+      <h2 class="section-title reveal reveal-delay-1" style="text-align:center;">
+        Каждый месяц без системы — это:
+      </h2>
+    </div>
+    <div class="wait-items">
+      <div class="wait-item reveal">
+        <div class="wait-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Потерянные клиенты</h3>
+        <p>Конкуренты забирают вашу аудиторию, пока у вас нет системы</p>
+      </div>
+      <div class="wait-item reveal reveal-delay-1">
+        <div class="wait-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3>Упущенная прибыль</h3>
+        <p>Каждый месяц — это реальные деньги, которые вы не зарабатываете</p>
+      </div>
+      <div class="wait-item reveal reveal-delay-2">
+        <div class="wait-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3>Выгорание</h3>
+        <p>Работа без системы приводит к истощению без видимого результата</p>
+      </div>
+    </div>
+    <div class="why-bold reveal">
+      Пока конкуренты внедряют ИИ — <span class="gradient-text">вы отстаёте</span>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ======== ABOUT ======== -->
+<section class="section-pad" id="about">
+  <div class="container">
+    <div class="section-tag reveal">Об эксперте</div>
+    <div class="about-grid">
+      <div>
+        <h2 class="section-title reveal reveal-delay-1">Джамиля Шакирова</h2>
+        <p class="section-subtitle reveal reveal-delay-2" style="margin-bottom:2rem;">Эксперт с 17-летним опытом в EdTech, управлении и масштабировании бизнеса</p>
+        <div class="about-credentials">
+          <div class="credential-item reveal reveal-delay-2">
+            <div class="cred-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            к.э.н. РАНХиГС
+          </div>
+          <div class="credential-item reveal reveal-delay-3">
+            <div class="cred-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            Магистр Manchester University
+          </div>
+          <div class="credential-item reveal reveal-delay-4">
+            <div class="cred-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            Коуч ICF
+          </div>
+          <div class="credential-item reveal reveal-delay-5">
+            <div class="cred-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            4 образования: экономика, финансы, психология, менеджмент
+          </div>
+        </div>
+      </div>
+      <div class="about-text reveal reveal-delay-2">
+        <h3>Ключевые роли и достижения</h3>
+        <p>За 17 лет построила карьеру от преподавателя до исполнительного директора, прошла путь через ведущие вузы и корпорации России.</p>
+        <ul class="role-list">
+          <li>
+            <div class="role-dot"></div>
+            <span>Исп. директор школы-бизнеса РАНХиГС — рост оборота с 0 до 20 млн ₽</span>
+          </li>
+          <li>
+            <div class="role-dot"></div>
+            <span>Зам. декана Финансового университета при Правительстве РФ</span>
+          </li>
+          <li>
+            <div class="role-dot"></div>
+            <span>Управляющая образовательной системой Синергии</span>
+          </li>
+          <li>
+            <div class="role-dot"></div>
+            <span>Руководитель Бизнес-Клубов: Синергия, Уралсиб, Росмолодёжь</span>
+          </li>
+          <li>
+            <div class="role-dot"></div>
+            <span>Продюсер Форума «Международный день торговли-2024» — более 1000 участников</span>
+          </li>
+          <li>
+            <div class="role-dot"></div>
+            <span>Спикер на 50+ мероприятиях для 10 000+ клиентов</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ======== FAQ ======== -->
+<section class="section-pad" id="faq">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <div class="section-tag reveal" style="margin:0 auto 1rem;">Частые вопросы</div>
+      <h2 class="section-title reveal reveal-delay-1">Ответы на вопросы</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <div class="faq-question">
+          <span>Нужен ли опыт для участия в программе?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-answer">
+          Нет. Система адаптируется под ваш уровень — неважно, начинаете ли вы с нуля или уже имеете действующий бизнес. На входе проводится диагностика, которая определяет точку старта и выстраивает индивидуальный маршрут.
+        </div>
+      </div>
+      <div class="faq-item reveal reveal-delay-1">
+        <div class="faq-question">
+          <span>Это теория или практика?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-answer">
+          Практика плюс внедрение. Каждый модуль завершается конкретным артефактом: упакованным оффером, работающей воронкой, настроенным ИИ-инструментом или готовым регламентом. Вы уходите не с тетрадью конспектов, а с готовыми системами.
+        </div>
+      </div>
+      <div class="faq-item reveal reveal-delay-2">
+        <div class="faq-question">
+          <span>Сколько времени нужно уделять программе?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-answer">
+          От 5 до 10 часов в неделю. Программа спроектирована так, чтобы вы могли совмещать её с текущей работой. Живые сессии + асинхронные задания дают гибкость, а результат закрепляется сразу на вашем бизнесе.
+        </div>
+      </div>
+      <div class="faq-item reveal reveal-delay-3">
+        <div class="faq-question">
+          <span>Подойдёт ли программа для команды?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-answer">
+          Да. Есть корпоративный формат — обучение для команды с адаптацией под специфику вашего бизнеса, кастомными воркшопами и поддержкой внедрения. Напишите в Telegram для обсуждения условий корпоративного участия.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ======== FINAL CTA ======== -->
+<section class="section-pad final-cta">
+  <div class="container">
+    <div class="section-tag reveal" style="margin:0 auto 1.5rem;">Следующий шаг</div>
+    <h2 class="reveal reveal-delay-1">Готовы выстроить систему и масштабировать бизнес?</h2>
+    <div class="reveal reveal-delay-2" style="margin-top:2rem;">
+      <a href="https://t.me/shakirova_jamilya" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:1.1rem;padding:1.1rem 2.75rem;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        Получить стратегию роста
+      </a>
+    </div>
+    <a href="https://t.me/shakirova_jamilya" target="_blank" rel="noopener" class="tg-link reveal reveal-delay-3">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      @shakirova_jamilya в Telegram
+    </a>
+  </div>
+</section>
+
+<!-- ======== FOOTER ======== -->
+<footer class="footer" id="contacts">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3 class="gradient-text">Джамиля Шакирова</h3>
+        <p>Эксперт по масштабированию бизнеса<br>и внедрению ИИ</p>
+      </div>
+      <div>
+        <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.35);margin-bottom:1rem;">Навигация</p>
+        <ul class="footer-nav">
+          <li><a href="#about">О себе</a></li>
+          <li><a href="#program">Программа</a></li>
+          <li><a href="#cases">Кейсы</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.35);margin-bottom:1rem;">Контакты</p>
+        <div class="footer-contacts">
+          <a href="tel:+79268215368" class="footer-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.85a16 16 0 0 0 6.06 6.06l1.85-1.85a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +7 (926) 821-53-68
+          </a>
+          <a href="mailto:dhak@mail.ru" class="footer-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            dhak@mail.ru
+          </a>
+          <a href="https://t.me/shakirova_jamilya" target="_blank" rel="noopener" class="footer-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            @shakirova_jamilya
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Джамиля Шакирова. Все права защищены.
+    </div>
+  </div>
+</footer>
+
+<script>
+// ========== PARTICLES ==========
+(function() {
+  const canvas = document.getElementById('particles-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let animFrame;
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  function createParticle() {
+    return {
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.5 + 0.5,
+      dx: (Math.random() - 0.5) * 0.3,
+      dy: (Math.random() - 0.5) * 0.3,
+      alpha: Math.random() * 0.4 + 0.1,
+      color: Math.random() > 0.5 ? '139,92,246' : '16,185,129'
+    };
+  }
+
+  function init() {
+    resize();
+    particles = [];
+    const count = Math.min(Math.floor(window.innerWidth / 8), 120);
+    for (let i = 0; i < count; i++) particles.push(createParticle());
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let p of particles) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${p.color},${p.alpha})`;
+      ctx.fill();
+      p.x += p.dx;
+      p.y += p.dy;
+      if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    }
+    animFrame = requestAnimationFrame(draw);
+  }
+
+  init();
+  draw();
+  window.addEventListener('resize', () => { cancelAnimationFrame(animFrame); init(); draw(); });
+})();
+
+// ========== NAVBAR ==========
+(function() {
+  const nav = document.getElementById('navbar');
+  let ticking = false;
+  function onScroll() {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        nav.classList.toggle('scrolled', window.scrollY > 40);
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+
+// ========== HAMBURGER ==========
+(function() {
+  const btn = document.getElementById('hamburger');
+  const menu = document.getElementById('mobile-menu');
+  const links = menu.querySelectorAll('a');
+
+  btn.addEventListener('click', () => {
+    btn.classList.toggle('open');
+    menu.classList.toggle('open');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  });
+
+  function closeMenu() {
+    btn.classList.remove('open');
+    menu.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  links.forEach(l => l.addEventListener('click', closeMenu));
+})();
+
+// ========== SCROLL REVEAL ==========
+(function() {
+  const els = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => observer.observe(el));
+})();
+
+// ========== COUNTER ANIMATION ==========
+(function() {
+  const counters = document.querySelectorAll('[data-target]');
+  let animated = new Set();
+
+  function formatNumber(n) {
+    if (n >= 1000) return (n / 1000).toFixed(0) + ' 000';
+    return n.toString();
+  }
+
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const duration = 1800;
+    const start = performance.now();
+
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const value = Math.round(easeOut(progress) * target);
+      el.textContent = formatNumber(value) + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !animated.has(e.target)) {
+        animated.add(e.target);
+        animateCounter(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  counters.forEach(c => observer.observe(c));
+})();
+
+// ========== FAQ ACCORDION ==========
+(function() {
+  const items = document.querySelectorAll('.faq-item');
+  items.forEach(item => {
+    const q = item.querySelector('.faq-question');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      items.forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+})();
+</script>
+</body>
+</html>
